@@ -1,0 +1,2 @@
+# Ignore build directories (root and any subdirectories)
+build/

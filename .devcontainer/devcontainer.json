@@ -1,0 +1,20 @@
+
+// For format details, see https://aka.ms/devcontainer.json. This devcontainer uses a Dockerfile
+// which installs pandoc and an appropriate TeX engine (xelatex) so `scripts/build.sh` works.
+{
+	"name": "Praxisarbeit: Pandoc + LaTeX",
+	// Build from the Dockerfile in this folder
+	"build": { "dockerfile": "Dockerfile" },
+
+	// Make the build script executable and verify core tools are available after container creation.
+	"postCreateCommand": "chmod +x scripts/build.sh || true"
+
+	// Use bash as the integrated shell for VS Code customizations
+	// "customizations": {
+	// 	"vscode": {
+	// 		"settings": {
+	// 			"terminal.integrated.shell.linux": "/bin/bash"
+	// 		}
+	// 	}
+	// }
+}

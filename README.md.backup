@@ -1,0 +1,22 @@
+# Pandoc Thesis Devcontainer
+
+Kurze Anleitung, um in einem Devcontainer eine Bachelorarbeit mit Pandoc zu bauen.
+
+Voraussetzungen:
+- VS Code mit Remote - Containers / Dev Containers
+
+Wie benutzen:
+
+1. Öffne das Projekt in VS Code.
+2. Öffne die Command Palette und wähle "Dev Containers: Reopen in Container".
+3. Im Container kannst du bauen mit:
+
+```bash
+make build
+```
+
+Die erzeugte PDF liegt in `build/thesis.pdf`.
+
+Tipps:
+- Passe `thesis.md`, `references.bib` und `scripts/build.sh` an.
+- Du kannst weitere CSL-Dateien (Zitationsstile) hinzufügen und in `build.sh` referenzieren.

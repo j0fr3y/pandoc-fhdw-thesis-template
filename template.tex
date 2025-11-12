@@ -1,0 +1,233 @@
+\documentclass[12pt,a4paper]{article}
+
+% Pakete
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyvrb}
+\usepackage{framed}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+
+% Querverweise (cleveref für schönere Referenzen)
+\usepackage{cleveref}
+\crefname{figure}{Abbildung}{Abbildungen}
+\Crefname{figure}{Abbildung}{Abbildungen}
+\crefname{table}{Tabelle}{Tabellen}
+\Crefname{table}{Tabelle}{Tabellen}
+\crefname{section}{Abschnitt}{Abschnitte}
+\Crefname{section}{Abschnitt}{Abschnitte}
+
+% Code-Highlighting (Shaded environment)
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newenvironment{Highlighting}{\begin{Shaded}}{\end{Shaded}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+
+% CSL References environment
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2]
+  {}
+  {}
+\newcommand{\CSLBlock}[1]{#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{#1}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{#1}\break}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+% Pandoc tightlist fix
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% Seitenlayout
+\geometry{
+  a4paper,
+  left=2.5cm,
+  right=2.5cm,
+  top=3cm,
+  bottom=2.5cm,
+  headheight=15pt
+}
+
+% Kopf- und Fußzeilen
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\ #1}{}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\nouppercase{\leftmark}}
+  \fancyhead[R]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+% Hyperref-Einstellungen
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  filecolor=magenta,      
+  urlcolor=cyan,
+  citecolor=blue,
+  pdftitle={$title$},
+  pdfauthor={$author$}
+}
+
+% Pandoc-Variablen
+$if(linestretch)$
+\setstretch{$linestretch$}
+$endif$
+
+% Titelseite
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  
+  % Logo (falls vorhanden)
+  $if(logo)$
+  \includegraphics[width=0.4\textwidth]{$logo$}\\[2cm]
+  $endif$
+  
+  % Titel
+  {\huge\bfseries $if(thesis-type)$$thesis-type$$else$Bachelorthesis$endif$}\\[1.5cm]
+  
+  % Untertitel/Thema
+  {\large $title$}\\[0.3cm]
+  $if(subtitle)$
+  {\large $subtitle$}\\[2cm]
+  $else$
+  \vspace{2cm}
+  $endif$
+  
+  % Prüfer
+  $if(examiner)$
+  {\normalsize Prüfer(in):}\\
+  $for(examiner)$
+  {\normalsize $examiner$}\\
+  $endfor$
+  \vspace{1.5cm}
+  $endif$
+  
+  % Verfasser
+  {\normalsize Verfasser(in):}\\
+  {\normalsize $author$}\\
+  $if(student-id)$
+  {\normalsize $student-id$}\\[0.5cm]
+  $endif$
+  
+  $if(address)$
+  {\normalsize $address$}\\
+  $endif$
+  $if(city)$
+  {\normalsize $city$}\\[1cm]
+  $endif$
+  
+  % Studiengang
+  $if(program)$
+  {\normalsize $program$}\\
+  $endif$
+  $if(specialization)$
+  {\normalsize $specialization$}\\[1.5cm]
+  $endif$
+  
+  % Datum
+  $if(submission-date)$
+  {\normalsize Eingereicht am:}\\
+  {\normalsize $submission-date$}
+  $else$
+  $if(date)$
+  {\normalsize $date$}
+  $endif$
+  $endif$
+  
+\end{titlepage}
+
+% Seitenzahlen römisch für Verzeichnisse
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% Kopfzeilen für Verzeichnisse (ohne Kapitelname)
+\pagestyle{plain}
+
+% Abstract (falls vorhanden)
+$if(abstract)$
+\begin{abstract}
+$abstract$
+\end{abstract}
+\newpage
+$endif$
+
+% Inhaltsverzeichnis
+$if(toc)$
+{
+  \hypersetup{linkcolor=black}
+  \renewcommand{\contentsname}{Inhaltsverzeichnis}
+  \tableofcontents
+}
+\newpage
+$endif$
+
+% Abbildungsverzeichnis
+$if(lof)$
+\listoffigures
+\newpage
+$endif$
+
+% Tabellenverzeichnis
+$if(lot)$
+\listoftables
+\newpage
+$endif$
+
+% Ab hier beginnt der Hauptteil mit arabischen Seitenzahlen
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Kopfzeilen mit Kapitelnamen aktivieren
+\pagestyle{fancy}
+
+$body$
+
+\end{document}

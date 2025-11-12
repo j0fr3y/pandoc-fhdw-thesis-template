@@ -1,0 +1,51 @@
+---
+# Titelseite-Informationen
+title: "Konzeption und prototypische Realisierung einer Bachelorthesis mit LaTeX"
+subtitle: ""
+thesis-type: "Bachelorthesis"
+author: "Max Mustermann"
+student-id: "MATRIKELNUMMER ANGEBEN"
+address: "Musterweg 123"
+city: "33102 Paderborn"
+date: "November 2025"
+submission-date: "8. Dezember 2023"
+
+# Prüfer und Studienprogramm
+examiner:
+  - "Prof. Dr. Weis-Alles"
+  - "Prof. Dr. Besser"
+program: "STUDIENGANG ANGEBEN"
+specialization: "SPEZIALISIERUNG ANGEBEN"
+
+# Logo (falls vorhanden, sonst auskommentieren)
+logo: "assets/fhdw.jpg"
+
+# Sprache
+lang: de-DE
+
+# Zusätzliche Metadaten
+keywords: [Forschung, Methodik, Analyse]
+abstract: |
+  Dies ist eine Zusammenfassung der Arbeit. Hier beschreibst du kurz das Thema, die Methode, die wichtigsten Ergebnisse und Schlussfolgerungen. Die Zusammenfassung sollte ca. 150-250 Wörter umfassen.
+
+# PDF-Optionen
+papersize: a4
+geometry: margin=2.5cm
+fontsize: 12pt
+linestretch: 1
+
+# Inhaltsverzeichnis und Verzeichnisse
+toc: true
+toc-depth: 3
+lof: true  # Abbildungsverzeichnis
+lot: true  # Tabellenverzeichnis
+
+# Kapitel-Nummerierung
+number-sections: true
+
+# Zitation
+bibliography: references.bib
+csl: apa.csl
+link-citations: true
+reference-section-title: "Quellenverzeichnis"
+---
